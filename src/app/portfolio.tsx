@@ -22,75 +22,7 @@ const stack = [
   ["Machine Learning", "ml"],
   ["Golang", "go"],
 ];
-const skillCards = [
-  {
-    title: "Mobile",
-    icon: Smartphone,
-    groups: {
-      "Pengembangan aplikasi": [
-        "Flutter",
-        "Dart",
-        "Kotlin Multiplatform (KMP)",
-      ],
-      "Arsitektur & state management": [
-        "Clean Architecture",
-        "BLoC",
-        "GetX",
-        "Provider",
-      ],
-      "Rilis & integrasi": [
-        "Shorebird",
-        "Google Play Console",
-        "Firebase Crashlytics",
-        "Firebase Cloud Messaging (FCM)",
-      ],
-    },
-  },
-  {
-    title: "Full-Stack",
-    icon: Layers,
-    groups: {
-      Frontend: ["Next.js", "React", "Tailwind CSS"],
-      "Backend & API": ["Go (Golang)", "Laravel", "FastAPI", "REST API"],
-      "Data & layanan backend": ["PostgreSQL", "Appwrite"],
-    },
-  },
-  {
-    title: "Machine Learning",
-    icon: BrainCircuit,
-    groups: {
-      "Bahasa & library": [
-        "Python",
-        "TensorFlow",
-        "Keras",
-        "scikit-learn",
-        "NumPy",
-        "pandas",
-        "Matplotlib",
-        "Seaborn",
-      ],
-      "Computer vision": [
-        "YOLOv12",
-        "PaddleOCR",
-        "MiVOLO",
-        "CNN",
-        "deteksi wajah",
-        "liveness detection",
-      ],
-      "Metode & penerapan": [
-        "Sistem rekomendasi film",
-        "klasifikasi",
-        "regresi",
-        "clustering",
-        "NLP",
-        "analisis sentimen",
-        "ETL",
-        "MLOps",
-      ],
-    },
-  },
-] as const;
-function Hero() {
+function Hero({ en }: { en: boolean }) {
   return (
     <section id="home">
       <div className="hero">
@@ -100,14 +32,15 @@ function Hero() {
             <span>| Machine Learning Engineer</span>
           </h1>
           <p>
-            Halo, saya <strong>Ade Ripaldi Nuralim</strong>. Saya membangun
-            aplikasi mobile, web, dan solusi berbasis AI yang membantu
-            menyelesaikan permasalahan nyata. Saat ini saya bekerja di{" "}
+            {en ? "Hi, I'm" : "Halo, saya"} <strong>Ade Ripaldi Nuralim</strong>
+            {en
+              ? ". I build mobile apps, web applications, and AI solutions that help people solve everyday problems. I currently work at "
+              : ". Saya membangun aplikasi mobile, web, dan solusi berbasis AI yang membantu menyelesaikan permasalahan nyata. Saat ini saya bekerja di "}
             <strong>Duluin Group</strong>.
           </p>
           <div className="actions">
             <a className="pill primary" href="#projects">
-              Lihat proyek
+              {en ? "View projects" : "Lihat proyek"}
             </a>
             <a href="https://github.com/revaile">
               GitHub <ArrowUpRight />
@@ -120,7 +53,7 @@ function Hero() {
             width={700}
             height={790}
             src="/assets/person3.jpg"
-            alt="Ade Ripaldi di tepi pantai"
+            alt={en ? "Ade Ripaldi at the beach" : "Ade Ripaldi di tepi pantai"}
           />
           <figcaption>
             <MapPin /> Bandung, Indonesia
@@ -129,27 +62,33 @@ function Hero() {
       </div>
       <div className="stats">
         <div>
-          <b>2,5 tahun</b> Mobile Development
+          <b>{en ? "2.5 years" : "2,5 tahun"}</b> Mobile Development
         </div>
         <div>
-          <b>1 tahun</b> Full-Stack Development
+          <b>{en ? "1 year" : "1 tahun"}</b> Full-Stack Development
         </div>
         <div>
-          <b>1,6 tahun</b> Machine Learning
+          <b>{en ? "1.6 years" : "1,6 tahun"}</b> Machine Learning
         </div>
         <div>
           <b>
-            50.000<span>+</span>
+            {en ? "50,000" : "50.000"}
+            <span>+</span>
           </b>{" "}
-          Pengguna terjangkau
+          {en ? "Users reached" : "Pengguna terjangkau"}
         </div>
       </div>
     </section>
   );
 }
-function TechnologySlider() {
+function TechnologySlider({ en }: { en: boolean }) {
   return (
-    <div className="stack" tabIndex={0} role="region" aria-label="Teknologi">
+    <div
+      className="stack"
+      tabIndex={0}
+      role="region"
+      aria-label={en ? "Technologies" : "Teknologi"}
+    >
       {[0, 1].map((copy) => (
         <ul key={copy} aria-hidden={copy === 1}>
           {stack.map(([name, file]) => (
@@ -204,11 +143,86 @@ function TechnologySlider() {
   );
 }
 
-function Skills() {
+function Skills({ en }: { en: boolean }) {
+  const skillCards = [
+    {
+      title: "Mobile",
+      icon: Smartphone,
+      groups: {
+        [en ? "App development" : "Pengembangan aplikasi"]: [
+          "Flutter",
+          "Dart",
+          "Kotlin Multiplatform (KMP)",
+        ],
+        [en
+          ? "Architecture & state management"
+          : "Arsitektur & state management"]: [
+          "Clean Architecture",
+          "BLoC",
+          "GetX",
+          "Provider",
+        ],
+        [en ? "Release & integration" : "Rilis & integrasi"]: [
+          "Shorebird",
+          "Google Play Console",
+          "Firebase Crashlytics",
+          "Firebase Cloud Messaging (FCM)",
+        ],
+      },
+    },
+    {
+      title: "Full-Stack",
+      icon: Layers,
+      groups: {
+        Frontend: ["Next.js", "React", "Tailwind CSS"],
+        "Backend & API": ["Go (Golang)", "Laravel", "FastAPI", "REST API"],
+        [en ? "Data & backend services" : "Data & layanan backend"]: [
+          "PostgreSQL",
+          "Appwrite",
+        ],
+      },
+    },
+    {
+      title: "Machine Learning",
+      icon: BrainCircuit,
+      groups: {
+        [en ? "Languages & libraries" : "Bahasa & library"]: [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "scikit-learn",
+          "NumPy",
+          "pandas",
+          "Matplotlib",
+          "Seaborn",
+        ],
+        "Computer vision": [
+          "YOLOv12",
+          "PaddleOCR",
+          "MiVOLO",
+          "CNN",
+          en ? "face detection" : "deteksi wajah",
+          "liveness detection",
+        ],
+        [en ? "Methods & applications" : "Metode & penerapan"]: [
+          en ? "Movie recommendation systems" : "Sistem rekomendasi film",
+          en ? "classification" : "klasifikasi",
+          en ? "regression" : "regresi",
+          "clustering",
+          "NLP",
+          en ? "sentiment analysis" : "analisis sentimen",
+          "ETL",
+          "MLOps",
+        ],
+      },
+    },
+  ] as const;
+
   return (
     <section id="skills">
       <h2>
-        Keahlian teknis<span>.</span>
+        {en ? "Technical skills" : "Keahlian teknis"}
+        <span>.</span>
       </h2>
       <div className="skills">
         {skillCards.map(({ title, icon: Icon, groups }) => (
@@ -233,21 +247,21 @@ function Skills() {
     </section>
   );
 }
-export default function Page() {
+export default function Portfolio({ en }: { en: boolean }) {
   return (
     <>
-      <Header />
+      <Header en={en} />
       <main className="wrap">
-        <Hero />
-        <TechnologySlider />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Contact />
+        <Hero en={en} />
+        <TechnologySlider en={en} />
+        <Experience en={en} />
+        <Projects en={en} />
+        <Skills en={en} />
+        <Contact en={en} />
         <footer>
           © {new Date().getFullYear()} Ade Ripaldi Nuralim
           <a href="#home">
-            Kembali ke atas <ArrowUp />
+            {en ? "Back to top" : "Kembali ke atas"} <ArrowUp />
           </a>
         </footer>
       </main>

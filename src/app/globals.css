@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
@@ -817,5 +817,57 @@ h3 {
   }
   * {
     transition: none !important;
+  }
+}
+
+.preferences,
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.languages {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.languages a {
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+.languages a[aria-current] {
+  background: #315bea;
+  color: white;
+}
+@media (max-width: 680px) {
+  header .bar.wrap {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .bar .pill,
+  .preferences {
+    justify-self: end;
+  }
+  .bar .brand {
+    font-size: clamp(15px, 4vw, 19px);
+    white-space: normal;
+  }
+  .languages a {
+    padding: 6px;
+  }
+  .preferences {
+    gap: 2px;
+  }
+  .bar button {
+    padding: 5px;
+  }
+  html {
+    scroll-padding-top: 125px;
   }
 }

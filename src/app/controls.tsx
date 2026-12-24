@@ -11,7 +11,7 @@ import {
   Send,
 } from "lucide-react";
 
-export function Header() {
+export function Header({ en }: { en: boolean }) {
   const [dark, theme] = useState(false);
   useEffect(() => {
     theme(localStorage.theme === "dark");
@@ -21,20 +21,49 @@ export function Header() {
   }, [dark]);
   return (
     <header>
-      <nav className="wrap bar" aria-label="Navigasi utama">
+      <nav
+        className="wrap bar"
+        aria-label={en ? "Main navigation" : "Navigasi utama"}
+      >
         <a className="brand" href="#home">
           Ade Ripaldi Nuralim
         </a>
-        <button
-          aria-label="Ganti tema"
-          aria-pressed={dark}
-          onClick={() => {
-            localStorage.theme = dark ? "light" : "dark";
-            theme(!dark);
-          }}
-        >
-          {dark ? <Sun /> : <Moon />}
-        </button>
+        <div className="preferences">
+          <div
+            className="languages"
+            role="group"
+            aria-label={en ? "Language" : "Bahasa"}
+          >
+            <a
+              href="/"
+              hrefLang="en"
+              lang="en"
+              aria-label="English"
+              aria-current={en ? "page" : undefined}
+            >
+              EN
+            </a>
+            <a
+              href="/id"
+              hrefLang="id"
+              lang="id"
+              aria-label="Bahasa Indonesia"
+              aria-current={!en ? "page" : undefined}
+            >
+              ID
+            </a>
+          </div>
+          <button
+            aria-label={en ? "Toggle theme" : "Ganti tema"}
+            aria-pressed={dark}
+            onClick={() => {
+              localStorage.theme = dark ? "light" : "dark";
+              theme(!dark);
+            }}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </div>
         <a className="resume" href="/Ade-Ripaldi-Nuralim-CV.pdf" download>
           <Download /> Resume
         </a>
@@ -53,44 +82,54 @@ export function Header() {
 
 const email = "ripaldinuralim@gmail.com";
 
-export function Contact() {
+export function Contact({ en }: { en: boolean }) {
   const [status, setStatus] = useState("");
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus("Email disalin");
+      setStatus(en ? "Email copied" : "Email disalin");
     } catch {
-      setStatus("Silakan salin alamat email secara manual.");
+      setStatus(
+        en
+          ? "Please copy the email address manually."
+          : "Silakan salin alamat email secara manual.",
+      );
     }
   }
   return (
     <section id="contact">
       <h2>
-        Mari bekerja sama<span>.</span>
+        {en ? "Get in touch" : "Mari bekerja sama"}
+        <span>.</span>
       </h2>
       <p>
-        Saya terbuka untuk kolaborasi dan peluang kerja di bidang pengembangan
-        aplikasi mobile, web, dan machine learning.
+        {en
+          ? "I’m open to collaborations and roles in mobile development, web development, and machine learning."
+          : "Saya terbuka untuk kolaborasi dan peluang kerja di bidang pengembangan aplikasi mobile, web, dan machine learning."}
       </p>
       <div className="contact-layout">
         <div className="channels">
           <div className="contact-panel">
-            <h3>Email langsung</h3>
+            <h3>{en ? "Direct email" : "Email langsung"}</h3>
             <div className="address">
               {email}
               <button
                 type="button"
-                aria-label="Salin alamat email"
+                aria-label={en ? "Copy email address" : "Salin alamat email"}
                 onClick={copyEmail}
                 onBlur={() => setStatus("")}
               >
-                {status === "Email disalin" ? <Check /> : <Copy />}
+                {status === (en ? "Email copied" : "Email disalin") ? (
+                  <Check />
+                ) : (
+                  <Copy />
+                )}
               </button>
             </div>
             <div role="status">{status}</div>
             <a className="pill primary" href={"mailto:" + email}>
               <Mail />
-              Kirim email langsung
+              {en ? "Email me directly" : "Kirim email langsung"}
             </a>
           </div>
           <div className="profiles">
@@ -132,12 +171,12 @@ export function Contact() {
             </a>
           </div>
         </div>
-        <ContactForm />
+        <ContactForm en={en} />
       </div>
     </section>
   );
 }
-function ContactForm() {
+function ContactForm({ en }: { en: boolean }) {
   return (
     <form
       className="contact-panel"
@@ -148,7 +187,9 @@ function ContactForm() {
           "mailto:" +
           email +
           "?subject=" +
-          encodeURIComponent("Pesan dari " + data.get("name")) +
+          encodeURIComponent(
+            (en ? "Message from " : "Pesan dari ") + data.get("name"),
+          ) +
           "&body=" +
           encodeURIComponent(
             data.get("message") +
@@ -159,16 +200,20 @@ function ContactForm() {
           );
       }}
     >
-      <h3>Kirim pesan</h3>
-      <p>Isi formulir ini, lalu kirim pesan dari aplikasi email Anda.</p>
+      <h3>{en ? "Send a message" : "Kirim pesan"}</h3>
+      <p>
+        {en
+          ? "Fill in the form, then send your message from your email app."
+          : "Isi formulir ini, lalu kirim pesan dari aplikasi email Anda."}
+      </p>
       <div className="fields">
         <label>
-          Nama Anda
+          {en ? "Your name" : "Nama Anda"}
           <input
             required
             name="name"
             autoComplete="name"
-            placeholder="Nama lengkap"
+            placeholder={en ? "Full name" : "Nama lengkap"}
           />
         </label>
         <label>
@@ -183,15 +228,19 @@ function ContactForm() {
         </label>
       </div>
       <label>
-        Pesan
+        {en ? "Message" : "Pesan"}
         <textarea
           required
           name="message"
-          placeholder="Ceritakan proyek atau ide kolaborasi Anda..."
+          placeholder={
+            en
+              ? "Tell me about your project or collaboration idea..."
+              : "Ceritakan proyek atau ide kolaborasi Anda..."
+          }
         />
       </label>
       <button className="pill primary">
-        <Send /> Buka draf email
+        <Send /> {en ? "Open email draft" : "Buka draf email"}
       </button>
     </form>
   );
